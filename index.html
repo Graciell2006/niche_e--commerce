@@ -103,3 +103,49 @@
       </div>
     </div>
   </section>
+
+  <!-- KATALOG PRODUK -->
+  <main id="katalog" class="container catalog-section">
+    <div class="catalog-header">
+      <div>
+        <h2>Katalog Sepatu</h2>
+        <p id="productCount">Menampilkan 8 produk pilihan</p>
+      </div>
+
+      <div class="catalog-controls">
+        <div class="category-pills" id="categoryFilters">
+          <button class="filter-btn active" data-category="all">Semua</button>
+          <button class="filter-btn" data-category="Sneakers">Sneakers</button>
+          <button class="filter-btn" data-category="Running">Running</button>
+          <button class="filter-btn" data-category="Formal & Boots">Formal &amp; Boots</button>
+        </div>
+
+        <select id="sortSelect" class="sort-select" aria-label="Urutkan produk">
+          <option value="featured">Urutkan: Unggulan</option>
+          <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+          <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grid Kartu Sepatu -->
+    <div class="product-grid" id="productGrid"></div>
+
+    <!-- Tampilan Jika Pencarian Kosong -->
+    <div class="empty-state hidden" id="emptyState">
+      <h3>Sepatu tidak ditemukan</h3>
+      <p>Coba gunakan kata kunci lain atau atur ulang filter kategori.</p>
+      <button class="btn btn-primary" id="resetFilterBtn">Reset Pencarian</button>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <span class="brand-name">Niche<span>.</span></span>
+        <p>Toko sepatu online kurasi modern — Proyek Frontend E-commerce.</p>
+      </div>
+      <p class="copyright">&copy; 2026 Niche E-commerce. Dibuat untuk Tugas Pengembangan Web.</p>
+    </div>
+  </footer>
