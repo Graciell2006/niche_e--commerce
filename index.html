@@ -149,3 +149,100 @@
       <p class="copyright">&copy; 2026 Niche E-commerce. Dibuat untuk Tugas Pengembangan Web.</p>
     </div>
   </footer>
+
+  <!-- MODAL DETAIL PRODUK (QUICK VIEW + PILIH UKURAN) -->
+  <div class="modal-backdrop hidden" id="productModal">
+    <div class="modal-card">
+      <button class="modal-close" id="closeProductModal" aria-label="Tutup">&times;</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER KERANJANG BELANJA -->
+  <div class="drawer-backdrop hidden" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Belanja">
+    <div class="drawer-header">
+      <h3>Keranjang Belanja</h3>
+      <button class="modal-close" id="closeCartBtn" aria-label="Tutup Keranjang">&times;</button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-footer hidden" id="cartFooter">
+      <div class="summary-row">
+        <span>Pengiriman</span>
+        <span class="free-shipping">Gratis</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total Pembayaran</span>
+        <strong id="cartSubtotal">Rp 0</strong>
+      </div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn">Lanjut ke Checkout</button>
+    </div>
+  </aside>
+
+  <!-- MODAL CHECKOUT & STRUK PESANAN -->
+  <div class="modal-backdrop hidden" id="checkoutModal">
+    <div class="modal-card checkout-card">
+      <button class="modal-close" id="closeCheckoutModal" aria-label="Tutup Checkout">&times;</button>
+
+      <!-- Form Pemesanan -->
+      <form id="checkoutForm">
+        <h3>Informasi Pengiriman</h3>
+        <p class="modal-subtitle">Lengkapi data penerima untuk menyelesaikan pesanan.</p>
+
+        <div class="form-group">
+          <label for="custName">Nama Lengkap</label>
+          <input type="text" id="custName" required placeholder="Contoh: Raka Pratama" />
+        </div>
+
+        <div class="form-group">
+          <label for="custPhone">Nomor WhatsApp</label>
+          <input type="tel" id="custPhone" required placeholder="Contoh: 081234567890" />
+        </div>
+
+        <div class="form-group">
+          <label for="custAddress">Alamat Lengkap</label>
+          <textarea id="custAddress" rows="3" required placeholder="Nama jalan, nomor rumah, kecamatan, kota..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="paymentMethod">Metode Pembayaran</label>
+          <select id="paymentMethod">
+            <option value="QRIS Instan">QRIS Instan</option>
+            <option value="Transfer Bank (Virtual Account)">Transfer Bank (Virtual Account)</option>
+            <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+          </select>
+        </div>
+
+        <div class="checkout-summary-box">
+          <div id="checkoutSummary"></div>
+          <div class="summary-row total-row">
+            <span>Total Tagihan</span>
+            <strong id="checkoutTotal">Rp 0</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Konfirmasi &amp; Buat Pesanan</button>
+      </form>
+
+      <!-- Struk Digital Setelah Checkout Berhasil -->
+      <div id="receiptView" class="receipt-view hidden">
+        <div class="receipt-icon">&#10003;</div>
+        <h3>Pesanan Berhasil Dibuat!</h3>
+        <p class="modal-subtitle">Terima kasih telah berbelanja di Niche E-commerce.</p>
+        <div class="receipt-box" id="receiptDetails"></div>
+        <div class="receipt-actions">
+          <button type="button" class="btn btn-outline" id="copyOrderBtn">Salin Kode Pesanan</button>
+          <button type="button" class="btn btn-primary" id="doneOrderBtn">Selesai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html> 
